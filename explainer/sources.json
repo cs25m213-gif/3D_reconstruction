@@ -1,0 +1,585 @@
+{
+  "duration": 116,
+  "fps": 24.999966207082995,
+  "sourceFrames": 822,
+  "selection": {
+    "candidates": 449,
+    "selected": [
+      66,
+      130,
+      196,
+      262,
+      330,
+      396,
+      462,
+      522,
+      585,
+      646,
+      698,
+      708,
+      718,
+      732,
+      751,
+      768,
+      820
+    ],
+    "requestedBudget": 48,
+    "threshold": -8.0,
+    "windows": 13,
+    "seconds": 72.07592868804932
+  },
+  "matches": {
+    "a": 460,
+    "b": 462,
+    "verifiedCount": 4566,
+    "lines": [
+      [
+        0.2023,
+        0.1783,
+        0.2022,
+        0.1783
+      ],
+      [
+        0.4998,
+        0.2239,
+        0.4997,
+        0.2237
+      ],
+      [
+        0.6544,
+        0.2608,
+        0.6545,
+        0.2605
+      ],
+      [
+        0.2909,
+        0.3248,
+        0.2906,
+        0.3249
+      ],
+      [
+        0.9155,
+        0.4183,
+        0.9167,
+        0.4188
+      ],
+      [
+        0.2373,
+        0.5313,
+        0.2367,
+        0.5327
+      ],
+      [
+        0.0591,
+        0.6373,
+        0.0576,
+        0.6394
+      ],
+      [
+        0.3846,
+        0.7261,
+        0.3847,
+        0.731
+      ],
+      [
+        0.1999,
+        0.8832,
+        0.1981,
+        0.8903
+      ],
+      [
+        0.602,
+        0.1998,
+        0.6018,
+        0.1998
+      ],
+      [
+        0.7505,
+        0.2368,
+        0.7505,
+        0.2366
+      ],
+      [
+        0.4925,
+        0.288,
+        0.4925,
+        0.2875
+      ],
+      [
+        0.36,
+        0.3453,
+        0.3599,
+        0.3455
+      ],
+      [
+        0.4058,
+        0.436,
+        0.4059,
+        0.4368
+      ],
+      [
+        0.6274,
+        0.5035,
+        0.6284,
+        0.505
+      ],
+      [
+        0.2256,
+        0.5883,
+        0.2247,
+        0.5911
+      ],
+      [
+        0.8515,
+        0.6461,
+        0.8538,
+        0.6487
+      ],
+      [
+        0.9716,
+        0.7252,
+        0.9747,
+        0.728
+      ],
+      [
+        0.2437,
+        0.8408,
+        0.2425,
+        0.8464
+      ],
+      [
+        0.5438,
+        0.9795,
+        0.5453,
+        0.9853
+      ],
+      [
+        0.4212,
+        0.2264,
+        0.421,
+        0.2264
+      ],
+      [
+        0.2851,
+        0.2826,
+        0.2849,
+        0.2826
+      ],
+      [
+        0.484,
+        0.3456,
+        0.4845,
+        0.346
+      ],
+      [
+        0.7595,
+        0.4082,
+        0.7603,
+        0.4091
+      ],
+      [
+        0.2479,
+        0.4987,
+        0.2477,
+        0.4998
+      ],
+      [
+        0.2043,
+        0.61,
+        0.2033,
+        0.6119
+      ],
+      [
+        0.7338,
+        0.7111,
+        0.736,
+        0.7144
+      ],
+      [
+        0.5199,
+        0.8224,
+        0.5208,
+        0.8266
+      ],
+      [
+        0.106,
+        0.1795,
+        0.1059,
+        0.1795
+      ],
+      [
+        0.5087,
+        0.2445,
+        0.5086,
+        0.2444
+      ],
+      [
+        0.2241,
+        0.337,
+        0.2237,
+        0.3374
+      ],
+      [
+        0.7043,
+        0.4594,
+        0.7051,
+        0.4598
+      ],
+      [
+        0.641,
+        0.5496,
+        0.6425,
+        0.5517
+      ],
+      [
+        0.88,
+        0.6868,
+        0.8824,
+        0.6893
+      ],
+      [
+        0.9854,
+        0.8189,
+        0.9894,
+        0.823
+      ],
+      [
+        0.601,
+        0.1991,
+        0.601,
+        0.1988
+      ],
+      [
+        0.0599,
+        0.3008,
+        0.0592,
+        0.3009
+      ],
+      [
+        0.1288,
+        0.4041,
+        0.1282,
+        0.4045
+      ],
+      [
+        0.2003,
+        0.505,
+        0.1994,
+        0.5059
+      ],
+      [
+        0.5589,
+        0.6999,
+        0.5598,
+        0.7024
+      ],
+      [
+        0.1309,
+        0.8985,
+        0.1278,
+        0.9052
+      ],
+      [
+        0.497,
+        0.2374,
+        0.497,
+        0.2374
+      ],
+      [
+        0.5718,
+        0.374,
+        0.5724,
+        0.3747
+      ],
+      [
+        0.1797,
+        0.5168,
+        0.1789,
+        0.5184
+      ],
+      [
+        0.5259,
+        0.7242,
+        0.5267,
+        0.7269
+      ],
+      [
+        0.6915,
+        0.9801,
+        0.694,
+        0.9863
+      ],
+      [
+        0.6368,
+        0.4553,
+        0.6376,
+        0.4559
+      ],
+      [
+        0.2669,
+        0.7682,
+        0.266,
+        0.7733
+      ],
+      [
+        0.6178,
+        0.3786,
+        0.6186,
+        0.3791
+      ],
+      [
+        0.9743,
+        0.7997,
+        0.9785,
+        0.8038
+      ],
+      [
+        0.3515,
+        0.6411,
+        0.3516,
+        0.6443
+      ],
+      [
+        0.7016,
+        0.4272,
+        0.7022,
+        0.4277
+      ],
+      [
+        0.2336,
+        0.9681,
+        0.2328,
+        0.9743
+      ],
+      [
+        0.2862,
+        0.3024,
+        0.2856,
+        0.3026
+      ]
+    ]
+  },
+  "sfm": {
+    "cameras": 84,
+    "points": 33274,
+    "reprojectionError": 0.9465467138775068
+  },
+  "evidence": [
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0000.jpg",
+      "sha256": "26d350fd7827ee50f5162b9afbb46d7bd638f1755be7cd375d9baaf688ac06f0",
+      "note": "Frame 0; 0.000s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0004.jpg",
+      "sha256": "ac9321ab273b7801e83d73ab87dae78ea7e2c9aae22a766ab1c5ac8df9586082",
+      "note": "Frame 4; 0.160s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0017.jpg",
+      "sha256": "b76a5ad878c15b7be66e71207169a4e74c453241a60873569f4a2bfab9c80ca5",
+      "note": "Frame 17; 0.680s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0020.jpg",
+      "sha256": "2a45f9db37111e385a4f355cb756b5040dd734b21964d00214c21885e8aa54e4",
+      "note": "Frame 20; 0.800s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0034.jpg",
+      "sha256": "3f3e3f03fca7ea0512870bf5e43c67dbe0d637984086ce9399d2940cd462d575",
+      "note": "Frame 34; 1.360s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0052.jpg",
+      "sha256": "b614940f29e8b676b4becd79936a790679d7587aabde07e5c1e4b71c34af6fcc",
+      "note": "Frame 52; 2.080s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0062.jpg",
+      "sha256": "9fca6e0de638a4059868b5f7856a3b6e538fd341d0224e65691092dbf72f1714",
+      "note": "Frame 62; 2.480s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0064.jpg",
+      "sha256": "f77fe9d25f8d5d41ace434f7241356eb8669c6bf55c3a7aac47441d2943380b2",
+      "note": "Frame 64; 2.560s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0066.jpg",
+      "sha256": "65feb03508cba369afc107cd2f4642989791c52365c0cfa01d433fa005510dbd",
+      "note": "Frame 66; 2.640s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0130.jpg",
+      "sha256": "7c757319f729f8d80fb4719eec5ecd5cf7074c031e60a6ae4118d968607956d5",
+      "note": "Frame 130; 5.200s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0196.jpg",
+      "sha256": "9a382f717cbbc41dca9235a53f7dcc31ffb2876262e189232fdff4a2fb60f08d",
+      "note": "Frame 196; 7.840s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0262.jpg",
+      "sha256": "958e0fa794215df9f916f9471cbcf0e0f94dd8104bd1c58e1e129456dc56432b",
+      "note": "Frame 262; 10.480s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0330.jpg",
+      "sha256": "df3541b203acd2f5cd9b78138c5b5ac46dcfd4814014a7afd0e086b3649a0568",
+      "note": "Frame 330; 13.200s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0396.jpg",
+      "sha256": "cf74f79f8117a692aecbe75a5175417d058e423bb6f41b01c437d06ca0b27bf3",
+      "note": "Frame 396; 15.840s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0432.jpg",
+      "sha256": "084057fa1d624b7c7ede8c4d20ee43d5e930df00ebff8a3c19603bfb3663f9b7",
+      "note": "Frame 432; 17.280s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0460.jpg",
+      "sha256": "c6bc1b4a9902c7f49c4a2b94d08843eafd407ece48c1da3002fdfbea32fe8d94",
+      "note": "Frame 460; 18.400s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0462.jpg",
+      "sha256": "aea01fe3fc4555102d00eee05998ded11bdd8d0ef075fbf601117013fd654d2e",
+      "note": "Frame 462; 18.480s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0464.jpg",
+      "sha256": "3acf7999aa96256eeea8d5008f061c882fb656c5092efeaedba518bdb7c311b0",
+      "note": "Frame 464; 18.560s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0522.jpg",
+      "sha256": "4d24eeee4cc4e5c509d26947e64947aa9e4f52352af8f46dacb51ade9558c7db",
+      "note": "Frame 522; 20.880s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0585.jpg",
+      "sha256": "31fdb30ac21f33bf32ec2992d2291ae7149d2adba7ee2a1772796df44670d73b",
+      "note": "Frame 585; 23.400s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0586.jpg",
+      "sha256": "d99345c619ccfeba10853f7342127a8bbf638d1542501bb91ec58c5f84c1eeb0",
+      "note": "Frame 586; 23.440s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0646.jpg",
+      "sha256": "927de14abfff69cf389f7a14fbcc5709266d2874519c9bd64c0c19a97c813f24",
+      "note": "Frame 646; 25.840s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0698.jpg",
+      "sha256": "18e6aaebcc9a0464c06dff4a06b523e9467de686873f1447311ba5dd17e4279d",
+      "note": "Frame 698; 27.920s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0708.jpg",
+      "sha256": "68b91ec554e8fffa320549788421807ab01c9b2f79e54704d394fbe032cc959e",
+      "note": "Frame 708; 28.320s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0718.jpg",
+      "sha256": "d22c9676ef4b0f697b1b7ade134dbadbc4405213336929c0ce9f61b7a3a26975",
+      "note": "Frame 718; 28.720s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0732.jpg",
+      "sha256": "2ac0e61f671726fe4f1f2d57ed54d4f8348205ff4adbfce293edeaa823ff59cd",
+      "note": "Frame 732; 29.280s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0751.jpg",
+      "sha256": "f4fa368f080eed9375bbe3c7203a1b93eae118d426d0b162377bdd5197ebf45c",
+      "note": "Frame 751; 30.040s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0768.jpg",
+      "sha256": "5c95ff83e1b2451addc9baef191451cd18c1f1c8e09bffbb3d2d2d25992c0f09",
+      "note": "Frame 768; 30.720s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/frame-0820.jpg",
+      "sha256": "fce1e247d9dbfa9cc194efbb57dfc89f2d71e391334822c2ad63d1a7861590c6",
+      "note": "Frame 820; 32.800s in the existing processed-video preview"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/viewer/video/dejello_v3_720p.mp4",
+      "asset": "assets/input.mp4",
+      "sha256": "d3fb6304cb9a0d21e311cf117f84fd1f0c748f3a32b1733639e32ad4c5a85d4d",
+      "note": "Existing 720p web preview of the processed 4K input; not a raw-before/de-jello-after comparison"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/walkthrough/depth462.jpg",
+      "asset": "assets/depth462.jpg",
+      "sha256": "b606955064e7457e4072efb9ae5d25df1dd2c9a45e5a7213f52ba139149a559c",
+      "note": "Saved historical visualization; no new depth or reconstruction inference"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/walkthrough/fig_ref4k.jpg",
+      "asset": "assets/fig_ref4k.jpg",
+      "sha256": "c39696a25cc33be51a35a3cd5cc924167698571bc4fa21792cdafb79e5e5d959",
+      "note": "Saved historical visualization; no new depth or reconstruction inference"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/walkthrough/fig_selected17.jpg",
+      "asset": "assets/fig_selected17.jpg",
+      "sha256": "3cb624ba84b20b5ca575fbc263fd57db68dae4c7313f1b3f950b3f453b20c1fb",
+      "note": "Saved historical visualization; no new depth or reconstruction inference"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/walkthrough/sky462.png",
+      "asset": "assets/sky462.png",
+      "sha256": "0a338e3a36030cc27e8bd6e5681fbde71dfc73a0f7988b100f034e429476365e",
+      "note": "Saved historical visualization; no new depth or reconstruction inference"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/assets/iittp_logo.png",
+      "asset": "assets/iittp.png",
+      "sha256": "d44d619ca06db71d532767f91d7c644ebf13930fc7cbf297457e6ff59016d4d0",
+      "note": "Institution logo"
+    },
+    {
+      "source": "sites/geostreamfusion-pages-timing/assets/seva-logo.png",
+      "asset": "assets/seva.png",
+      "sha256": "d8009b02bff38df9e61ec82e4f0b8e2524d196e196f3c1c6af009f39ad86f357",
+      "note": "SEVA Lab logo"
+    }
+  ]
+}

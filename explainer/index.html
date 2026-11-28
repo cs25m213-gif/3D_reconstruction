@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An evidence-based, 116-second walkthrough of GeoStreamFusion: drone video, de-jello preprocessing, frame selection, SfM, depth, fusion and a textured mesh.">
+  <title>GeoStreamFusion · From flight to surface</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect rx='16' width='64' height='64' fill='%237b1e37'/%3E%3Cpath d='M13 43 32 12 51 43 32 53Z' fill='none' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#" aria-label="GeoStreamFusion home"><span class="brand-mark" aria-hidden="true">G<span>F</span></span><span>GeoStreamFusion<small>VIDEO TO 3D · RESEARCH WALKTHROUGH</small></span></a>
+    <div class="institution"><img src="assets/iittp.png" alt="IIT Tirupati"><span class="brand-divider"></span><img src="assets/seva.png" alt="SEVA Lab"></div>
+  </header>
+  <main>
+    <div class="heading-row"><div><p class="eyebrow">THE COMPLETE RECONSTRUCTION STORY</p><h1>One flight. <span>A 3D surface.</span></h1></div><div class="length"><span class="length-icon" aria-hidden="true">◷</span><div><strong>1 min 56 sec</strong><small>Guided explanation · pause to explore</small></div></div></div>
+    <div class="presentation" id="presentation">
+      <nav class="chapters" aria-label="Walkthrough chapters" id="chapters"></nav>
+      <div class="story">
+        <div class="stage-head"><span id="stage-category" class="category"></span><span id="evidence-type" class="evidence-type"></span></div>
+        <div class="visual" id="visual">
+          <canvas id="scene" width="1440" height="810" role="img" aria-label="Animated pipeline explanation"></canvas>
+          <video id="input-video" src="assets/input.mp4" muted loop playsinline preload="metadata" aria-label="Recorded campus flight after de-jello preprocessing" poster="assets/frame-0462.jpg"></video>
+          <button id="video-toggle" class="video-toggle" type="button" hidden>Pause footage</button>
+          <span id="visual-label" class="visual-label"></span>
+          <div class="start-card" id="start-card"><span>YOUR PROJECT, EXPLAINED</span><h2>Watch the pipeline unfold.</h2><p>Real frames. Real selections. Real geometry.</p><button id="start" class="primary" type="button">Play 116-second walkthrough <span aria-hidden="true">▶</span></button><small>Captions included · sound optional</small></div>
+        </div>
+        <div class="playback">
+          <div class="playback-buttons"><button id="play" class="icon-button main-play" aria-label="Play walkthrough" type="button">▶</button><button id="restart" class="icon-button" aria-label="Restart walkthrough" title="Restart" type="button">↺</button><span id="time" class="time">0:00 <span>/ 1:56</span></span></div>
+          <label class="scrubber-label"><span class="sr-only">Presentation time in seconds</span><input id="scrubber" type="range" min="0" max="116" step="0.05" value="0"></label>
+          <div class="settings"><button id="voice" class="text-button" type="button" aria-pressed="false">Voice off</button><button id="fullscreen" class="icon-button" type="button" aria-label="Enter fullscreen" title="Fullscreen">⛶</button></div>
+        </div>
+        <div class="caption"><div><p class="eyebrow" id="caption-kicker"></p><h2 id="caption-title"></h2><p id="caption-text"></p></div><button id="explore" class="explore-button" type="button">Explore this stage <span aria-hidden="true">+</span></button></div>
+      </div>
+      <aside class="explanation"><div class="explanation-label">WHAT IS HAPPENING</div><h2 id="explain-title"></h2><ol id="explain-steps"></ol><div class="output-box"><span>OUTPUT OF THIS STAGE</span><p id="output"></p></div><div class="scope-box" id="scope"></div></aside>
+    </div>
+    <div class="below-player"><p><strong>How to present:</strong> Play once for the full story. Click any chapter to revisit it. Space: play/pause · left/right: chapters · F: fullscreen.</p><span class="mini-label">Research snapshot · 28 Nov 2026</span></div>
+    <section class="detail-section" id="details-section" aria-label="Detailed explanation" hidden><div class="detail-top"><div><p class="eyebrow">PAUSED · EXPLORE THE METHOD</p><h2 id="detail-title"></h2></div><button id="close-details" class="outline-button" type="button">Return to walkthrough</button></div><div id="detail-content"></div></section>
+    <section class="evidence-section"><div><p class="eyebrow">BUILT FROM PROJECT EVIDENCE</p><h2>A short story, with the details behind it.</h2><p>The footage, frame IDs, verified matches and sparse camera map come from saved campus artifacts. Embedding layouts, depth-plane animation and TSDF cross-sections are explicitly marked as explanations.</p></div><div class="fact-grid"><div><strong>822</strong><span>source video frames</span></div><div><strong>84</strong><span>recovered cameras</span></div><div><strong>449 → 17</strong><span>recorded selector run</span></div><div><strong>33,274</strong><span>recovered sparse points</span></div></div></section>
+    <details class="transcript"><summary>Read the complete presentation script and experiment scope</summary><div id="transcript"></div></details>
+    <footer><span>GeoStreamFusion · IIT Tirupati · SEVA Lab</span><div><a href="sources.json" download>Asset provenance</a><a href="script.md" download>Presentation script</a></div></footer>
+  </main>
+  <noscript><p>This presentation needs JavaScript. Enable JavaScript to play it; the full narration is available in <a href="script.md">the presentation script</a>.</p></noscript>
+</body>
+</html>
