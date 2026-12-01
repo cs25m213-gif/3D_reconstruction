@@ -6,6 +6,7 @@
 .role-depth,[data-role="depth"]{--role:#97500c;--tint:#fff2dd}
 .role-fusion,[data-role="fusion"]{--role:#176c58;--tint:#e5f5ef}
 .role-export,[data-role="export"]{--role:#674195;--tint:#f2ecfb}
+.role-holes,[data-role="holes"]{--role:#2f6f3e;--tint:#e6f2e8}
 .stage[data-role]{background:var(--tint);border-top:5px solid var(--role);color:var(--role)}
 .stage[data-role] small{color:#3c4347}.stage[data-role].active{box-shadow:inset 0 0 0 2px var(--role);background:var(--tint);color:var(--role)}
 .action-equations{display:grid;gap:12px;margin:16px 0}.action-equations>div{border-left:3px solid #800000;padding:8px 12px;background:#f9eeee;min-width:0}
@@ -47,7 +48,7 @@ h2 em{font-style:normal;color:var(--wine)}
 .button:focus-visible,.stage:focus-visible{outline:2px solid var(--wine);outline-offset:3px}
 .controls .note{font-size:13px;color:var(--muted)}
 .controls .time{margin-left:auto;font:13px var(--mono);color:var(--muted);font-variant-numeric:tabular-nums}
-.flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
 @media (max-width:820px){.flow{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:480px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .stage{all:unset;cursor:pointer;display:grid;gap:3px;padding:10px 2px 4px;border-top:2px solid var(--line);position:relative;min-width:0}
@@ -83,8 +84,8 @@ canvas{display:block;width:100%;aspect-ratio:16/9;max-width:100%}
 <div class="wrap">
   <div class="top"><span class="eyebrow">SIH problem · 01 / The system</span><span class="tag">Animated walkthrough · campus run, REC_0001</span></div>
   <h2>A frame is useful when<br><em>it improves the reconstruction.</em></h2>
-  <p class="intro">Follow one drone video through the six stages. Steps marked real use data from our run on the campus flight; the 3D sketches are schematic.</p>
-  <div class="architecture-legend" aria-label="Architecture colour legend"><span class="role-pose">Camera geometry</span><span class="role-selector">Learned selector</span><span class="role-depth">Depth estimation</span><span class="role-fusion">Surface fusion</span><span class="role-export">Mesh output</span></div><div class="controls">
+  <p class="intro">Follow one drone video through the seven stages; stage 7, hole filling, is in progress. Steps marked real use data from our run on the campus flight; the 3D sketches are schematic.</p>
+  <div class="architecture-legend" aria-label="Architecture colour legend"><span class="role-pose">Camera geometry</span><span class="role-selector">Learned selector</span><span class="role-depth">Depth estimation</span><span class="role-fusion">Surface fusion</span><span class="role-export">Mesh output</span><span class="role-holes">Hole filling (in progress)</span></div><div class="controls">
     <button class="button primary" id="play" type="button">Pause</button>
     <button class="button" id="prev" type="button" aria-label="Previous step">← Prev</button>
     <button class="button" id="next" type="button" aria-label="Next step">Next →</button>
@@ -153,14 +154,19 @@ function pill(s,x,y,col,alpha=1,size=19){ctx.font=`600 ${size}px ${F}`;const w=c
 function frame(img,x,y,w,h,{alpha=1,stroke=C.line,sx=0,sy=0,sw=null,sh=null}={}){if(!ok(img)){ctx.fillStyle=hex('#e7e5dd',alpha);ctx.fillRect(x,y,w,h);return}ctx.globalAlpha=alpha;ctx.drawImage(img,sx,sy,sw||img.naturalWidth-sx,sh||img.naturalHeight-sy,x,y,w,h);ctx.globalAlpha=1;if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=2;ctx.strokeRect(x,y,w,h)}}
 function arrow(x1,y1,x2,y2,col,a=1,w=2.5){ctx.strokeStyle=hex(col,a);ctx.fillStyle=hex(col,a);ctx.lineWidth=w;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();const an=Math.atan2(y2-y1,x2-x1);ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-13*Math.cos(an-.45),y2-13*Math.sin(an-.45));ctx.lineTo(x2-13*Math.cos(an+.45),y2-13*Math.sin(an+.45));ctx.fill()}
 function pulse(x1,y1,x2,y2,T,col,off=0){const ph=(T*.9+off)%1;ctx.fillStyle=col;ctx.beginPath();ctx.arc(lerp(x1,x2,ph),lerp(y1,y2,ph),4.5,0,7);ctx.fill()}
-function heading(stage,s,a=1){text(`0${stage} / ${['CAPTURE & POSES','FRAME UTILITY','SELECT & SOURCE','ESTIMATE DEPTH','FUSE & VERIFY','MESH & INSPECT'][stage-1]}`,60,74,{size:16,color:C.wine,weight:750,ls:2.4,alpha:a});text(s,60,118,{size:38,weight:600,alpha:a,ls:-1})}
+function heading(stage,s,a=1){text(`0${stage} / ${['CAPTURE & POSES','FRAME UTILITY','SELECT & SOURCE','ESTIMATE DEPTH','FUSE & VERIFY','MESH & INSPECT','FILL HOLES'][stage-1]}`,60,74,{size:16,color:C.wine,weight:750,ls:2.4,alpha:a});text(s,60,118,{size:38,weight:600,alpha:a,ls:-1})}
 function badge(real){const s=real?'REAL DATA':'SCHEMATIC';ctx.font=`700 15px ${F}`;const w=ctx.measureText(s).width+30;pill(s,W-60-w,82,real?C.teal:C.muted,1,15)}
 function jello(img,x,y,w,h,amp,ph){if(!ok(img))return frame(img,x,y,w,h);const N=48,ih=img.naturalHeight,iw=img.naturalWidth;for(let i=0;i<N;i++){const dx=amp*Math.sin(i/N*Math.PI*2.2+ph);ctx.drawImage(img,0,ih*i/N,iw,ih/N+1,x+dx,y+h*i/N,w,h/N+1)}}
 function box(x,y,w,h,title,subt,col,a=1,filled=false){ctx.globalAlpha=a;ctx.fillStyle=filled?col:C.card;rr(x,y,w,h,8);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
  text(title,x+16,y+32,{size:20,weight:650,color:filled?'#fff':C.ink,alpha:a});if(subt)text(subt,x+16,y+58,{size:16,color:filled?'rgba(255,255,255,.85)':C.muted,alpha:a})}
 const FR=1500/844;
 
-const STAGES=[['Capture & poses','RGB · de-jello · tracking'],['Frame utility','Candidate · map · occupant'],['Select & source','ADD · SWAP · KEEP'],['Estimate depth','Posed, past-only student'],['Fuse & verify','Sky masks · 5-view support'],['Mesh & inspect','Triangles · textures · GLB']];
+
+// stage 7 helpers: a hole cut into the schematic campus, and a dashed ring around it
+const HG='#2f6f3e',HC=[2.2,0,1.0],HR=1.8,hd=q=>Math.hypot(q.p[0]-HC[0],q.p[2]-HC[2]);
+function ring(vc,a,col,frac=1){ctx.setLineDash([10,8]);ctx.strokeStyle=hex(col,a);ctx.lineWidth=3;ctx.beginPath();const n=Math.max(1,Math.round(64*frac));for(let i=0;i<=n;i++){const t=i/64*Math.PI*2,s=proj(vc,[HC[0]+HR*Math.cos(t),.05,HC[2]+HR*Math.sin(t)]);if(s)i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1])}ctx.stroke();ctx.setLineDash([])}
+const SEES=PATH.map((P,i)=>{const d=norm(sub(HC,P.eye));return [i,dot(d,P.c.f)]}).sort((a,b)=>b[1]-a[1]).slice(0,9).map(x=>x[0]).sort((a,b)=>a-b);
+const STAGES=[['Capture & poses','RGB · de-jello · tracking'],['Frame utility','Candidate · map · occupant'],['Select & source','ADD · SWAP · KEEP'],['Estimate depth','Posed, past-only student'],['Fuse & verify','Sky masks · 5-view support'],['Mesh & inspect','Triangles · textures · GLB'],['Fill holes','Bins · GNN · in progress']];
 const S=[
 {st:1,t:'The input',d:3,real:true,body:'A 27-second 4K drone video goes in. Neighbouring frames mostly repeat each other, and some are blurred or warped by the rolling shutter, so processing all of them wastes most of the time.',
  kv:[['Frames','822'],['Resolution','3840 × 2160'],['Frame rate','30 fps']],
@@ -255,12 +261,44 @@ const S=[
   const rows=[['Native-4K MVS, textured',90,'≈90 min','#9a9f9c'],['Native-4K MVS, dense only',70.7,'70.7 min','#9a9f9c'],['Ours, DA3 depth (F 0.95)',8.6,'8.6 min',C.wine],['Ours, 17 learned frames',8.3,'8.3 min',C.wine]];
   const bx=540,by=y+h+64,bw=860;rows.forEach(([l,v,s,col],i)=>{const g=seg(p,.45+i*.07,.62+i*.07),yy=by+i*46;text(l,bx-20,yy+19,{size:18,align:'right',alpha:g?1:.35});ctx.fillStyle=col;ctx.fillRect(bx,yy,bw*v/90*out(g),26);text(s,bx+bw*v/90*out(g)+12,yy+20,{size:18,weight:600,alpha:g})});
   text('minutes on one shared GPU',bx,by+rows.length*46+18,{size:15,color:C.muted,alpha:seg(p,.8,.9)})}},
+
+{st:7,t:'Find the hole',d:7,real:false,body:'Even after fusion the mesh has gaps where no kept view gave depth. We find them on the mesh itself: an edge used by only one triangle lies on a border, and those edges join into a closed loop around the gap. The outer edge of the scene, tiny loops and sky are ignored.',
+ kv:[['Hole border','edges with one triangle'],['Ignored','scene edge · tiny loops · sky'],['Status','in progress']],
+ draw(p,T){const vc=viewCam(.35,15,13);groundGrid(vc,.7);drawPoints(vc,q=>q.k!=='n'&&hd(q)>HR,()=>.95,2.6);
+  const a=seg(p,.15,.55);ring(vc,1,C.cut,a);const c=proj(vc,HC);if(c)text('hole',c[0],c[1]+8,{size:24,weight:650,color:C.cut,align:'center',alpha:seg(p,.4,.6)});
+  heading(7,'Find the hole in the mesh');badge(false);pill('border = edges with a triangle on one side only',60,830,C.cut,seg(p,.55,.75))}},
+{st:7,t:'Frames for this hole',d:8,real:false,body:'Every frame has a camera pose and belongs to a view bin. We project the hole border into each frame; frames that see it in front of the camera, at a reasonable angle and not hidden behind other geometry, mark their bin as useful. Bins keep every candidate, so frames the selector dropped can come back here.',
+ kv:[['Test per frame','project the hole border'],['Kept','bins that see the hole'],['Also used','frames the selector dropped']],
+ draw(p,T){const vc=viewCam(.55,16,11);groundGrid(vc,.7);drawPoints(vc,q=>q.k!=='n'&&hd(q)>HR,()=>.9,2.5);ring(vc,1,C.cut,.9);
+  const a=seg(p,.15,.55);PATH.forEach((P,i)=>{const on=SEES.includes(i);frustum(vc,P,on&&a>0?HG:'#b9b7ae',on?.4+.6*a:.6)});
+  const c=proj(vc,HC);if(c&&a>0)SEES.forEach((i,k)=>{const E=proj(vc,PATH[i].eye);if(!E)return;ctx.strokeStyle=hex(HG,.35*a);ctx.lineWidth=1.5;ctx.setLineDash([6,6]);ctx.beginPath();ctx.moveTo(E[0],E[1]);ctx.lineTo(c[0],c[1]);ctx.stroke();ctx.setLineDash([]);pulse(E[0],E[1],c[0],c[1],T,hex(HG,.9*a),k/9)});
+  heading(7,'Which frames saw this hole?');badge(false);let x=60;x+=pill('cameras that see the hole',x,830,HG,a)+12;pill('their bins: keyframe + the other frames',x,830,HG,seg(p,.6,.8))}},
+{st:7,t:'Compress + join',d:8,real:false,body:'From those bins, the keyframe keeps its own embedding. All the other frames are compressed into one summary vector, and the two are concatenated into a single input that describes what the cameras saw of the hole.',
+ kv:[['Kept as is','keyframe embedding'],['Compressed','all other frames → 1 vector'],['Input','[keyframe ‖ summary]']],
+ draw(p,T){heading(7,'Keyframe + one summary of the rest');badge(false);const tw=250,th=tw/FR,a1=seg(p,0,.15),a2=seg(p,.15,.35),a3=seg(p,.4,.6),a4=seg(p,.65,.85);
+  frame(IMG['fig_frame.jpg'],80,190,tw,th,{alpha:a1,stroke:HG});pill('K',90,226,HG,a1,16);text('keyframe',80,180,{size:17,color:C.muted,alpha:a1});
+  arrow(80+tw+8,190+th/2,390,190+th/2,C.ink,a1*.7);ctx.globalAlpha=a1;for(let i=0;i<14;i++){ctx.fillStyle=hex(HG,.3+.6*Math.abs(Math.sin(i*1.7)));ctx.fillRect(400+i*16,190+th/2-22,12,44)}ctx.globalAlpha=1;text('keyframe embedding',400,190+th/2-34,{size:16,weight:600,alpha:a1});
+  for(let k=0;k<5;k++){frame(IMG['fig_frame.jpg'],80+k*66,440+(k%2)*14,96,96/FR,{alpha:a2*.85,sx:60+k*70,sy:40,sw:1100,sh:1100/FR,stroke:C.line})}text('all the other frames of those bins',80,425,{size:17,color:C.muted,alpha:a2});
+  ctx.globalAlpha=a3;ctx.fillStyle=hex(C.cut,.85);ctx.beginPath();ctx.moveTo(450,440);ctx.lineTo(450,560);ctx.lineTo(560,520);ctx.lineTo(560,480);ctx.closePath();ctx.fill();ctx.globalAlpha=1;text('compress',505,590,{size:17,weight:650,color:C.cut,align:'center',alpha:a3});
+  ctx.globalAlpha=a3;for(let i=0;i<4;i++){ctx.fillStyle=hex(C.cut,.4+.5*Math.abs(Math.sin(i*2.1)));ctx.fillRect(580+i*16,478,12,44)}ctx.globalAlpha=1;text('summary',580,466,{size:16,weight:600,alpha:a3});
+  arrow(760,330,940,420,C.ink,a4*.7);arrow(660,500,940,470,C.ink,a4*.7);text('join (concatenate)',960,400,{size:18,weight:600,alpha:a4});
+  ctx.globalAlpha=a4;ctx.fillStyle=C.card;rr(955,420,520,70,10);ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.stroke();for(let i=0;i<14;i++){ctx.fillStyle=hex(HG,.3+.6*Math.abs(Math.sin(i*1.7)));ctx.fillRect(970+i*24,433,18,44)}for(let i=0;i<4;i++){ctx.fillStyle=hex(C.cut,.4+.5*Math.abs(Math.sin(i*2.1)));ctx.fillRect(1310+i*36,433,26,44)}ctx.globalAlpha=1;
+  text('input = [ keyframe ‖ summary ]',955,530,{size:22,font:MONO,color:HG,alpha:a4})}},
+{st:7,t:'GNN fills the hole',d:9,real:false,body:'The input and the 3D model around the hole go into a graph neural network. Points pass messages to their neighbours, and the points on the border grow inward until new points and triangles close the gap. It is self-supervised: we cut holes in our best model on purpose and learn to restore them.',
+ kv:[['Inputs','3D model + hole input'],['Network','GNN, message passing'],['Training','self-supervised'],['Status','in progress']],
+ draw(p,T){const vc=viewCam(.5,15,12);groundGrid(vc,.7);const g=ease(seg(p,.25,.85));drawPoints(vc,q=>q.k!=='n'&&hd(q)>HR,()=>.95,2.6);
+  for(const q of PTS){if(q.k==='n'||hd(q)>HR||hd(q)<=HR*(1-g))continue;const t=proj(vc,q.p);if(!t)continue;const r=3.2*9/t[2]*1.6;ctx.fillStyle=hex(HG,.95);ctx.fillRect(t[0]-r/2,t[1]-r/2,r,r)}
+  ring(vc,1-g,C.cut,1);const c=proj(vc,HC);
+  if(c){ctx.globalAlpha=seg(p,0,.2);ctx.fillStyle=C.card;rr(W-470,150,410,120,10);ctx.fill();ctx.strokeStyle=C.ink;ctx.lineWidth=2;ctx.stroke();ctx.globalAlpha=1;
+   text('GNN( 3D model , input )',W-265,205,{size:24,font:MONO,weight:600,color:HG,align:'center',alpha:seg(p,0,.2)});text('message passing between neighbouring points',W-265,240,{size:15,color:C.muted,align:'center',alpha:seg(p,0,.2)});
+   arrow(W-300,272,c[0]+40,c[1]-40,HG,seg(p,.1,.25)*.8,3)}
+  heading(7,'The GNN grows the border inward');badge(false);let x=60;x+=pill('new points and triangles close the hole',x,830,HG,seg(p,.5,.7))+12;pill('self-supervised · in progress',x,830,C.muted,seg(p,.75,.9))}},
 ];
 
 const starts=[];let tot=0;for(const s of S){starts.push(tot);tot+=s.d}
 let T=0,playing=!reduced,last=null,shown=-1,inViewport=false;
 const flow=document.getElementById('flow');
-STAGES.forEach(([t,s],i)=>{const b=document.createElement('button');b.type='button';b.className='stage';b.dataset.role=['pose','selector','selector','depth','fusion','export'][i];b.innerHTML=`<i></i><b>0${i+1}</b><strong>${t}</strong><small>${s}</small>`;b.onclick=()=>go(S.findIndex(x=>x.st===i+1));flow.appendChild(b)});
+STAGES.forEach(([t,s],i)=>{const b=document.createElement('button');b.type='button';b.className='stage';b.dataset.role=['pose','selector','selector','depth','fusion','export','holes'][i];b.innerHTML=`<i></i><b>0${i+1}</b><strong>${t}</strong><small>${s}</small>`;b.onclick=()=>go(S.findIndex(x=>x.st===i+1));flow.appendChild(b)});
 const sceneAt=t=>{for(let i=S.length-1;i>=0;i--)if(t>=starts[i])return i;return 0};
 function panel(i){if(i===shown)return;shown=i;const s=S[i];document.getElementById('num').textContent='0'+s.st;document.getElementById('sub').textContent=`${STAGES[s.st-1][0]} · step ${i+1} of ${S.length}`;
  document.getElementById('title').textContent=s.t;const pl=document.getElementById('pill');pl.textContent=s.real?'Real data':'Schematic';pl.className='pill '+(s.real?'real':'sk');
